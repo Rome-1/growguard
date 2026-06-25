@@ -1,0 +1,25 @@
+# GrowGuard edge node requirements
+# Install on Raspberry Pi 5 with: pip install -r requirements-edge.txt
+#
+# Notes:
+#   sense-hat and RPi.GPIO are Pi-specific; both packages have graceful fallbacks
+#   when unavailable (mock sensors / simulation mode).
+#   auto-gptq requires CUDA or CPU builds — on Pi 5 use the CPU wheel.
+#   smbus2 is needed for I2C soil moisture sensor (ADS1115).
+#   pyserial is used for MH-Z19 CO2 sensor via UART.
+
+paho-mqtt==2.1.0
+transformers==4.44.2
+auto-gptq==0.7.1
+pydantic==2.7.4
+structlog==24.2.0
+pyyaml==6.0.2
+Pillow==10.4.0
+confluent-kafka==2.5.0
+smbus2==0.4.3
+pyserial==3.5
+
+# Hardware-specific — install only on Pi hardware
+# These are listed here for documentation; the code handles ImportError gracefully.
+# sense-hat==2.6.0
+# RPi.GPIO==0.7.1

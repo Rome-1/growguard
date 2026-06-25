@@ -1,0 +1,29 @@
+node_id: node-01
+bay_id: B-04
+mqtt:
+  broker_host: 192.168.1.100
+  broker_port: 1883
+  username: growguard
+  password: ""
+neighbors:
+  - node-02
+  - node-03
+sampling:
+  default_interval: 600
+  elevated_interval: 30
+  elevated_duration: 1200
+kafka:
+  bootstrap_servers: your-kafka-endpoint.aliyuncs.com:9093
+  topic: growguard-anomalies
+  sasl_username: ""
+  sasl_password: ""
+actuators:
+  ventilation_pin: 17
+  alert_led_pin: 27
+  simulate: false
+camera:
+  resolution: [1920, 1080]
+  capture_path: /tmp/growguard_capture.jpg
+model:
+  checkpoint_path: /opt/growguard/models/qwen-vl-2b-4bit
+  device: cpu
